@@ -1,9 +1,12 @@
 const express = require('express');
 const app = express();
 const port = 3000;
+const host = '0.0.0.0'; // Listen on all network interfaces
 
+// Serve static files from the 'public' folder
 app.use(express.static('public'));
 
-app.listen(port, () => {
-  console.log(`Website running at http://localhost:${port}`);
+// Start the server
+app.listen(port, host, () => {
+  console.log(`Website running at http://${host}:${port}`);
 });
